@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: imperial-fleet-db
+    environment:
+      POSTGRES_DB: imperial_fleet
+      POSTGRES_USER: fleet_admin
+      POSTGRES_PASSWORD: fleet_secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fleet_admin -d imperial_fleet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pgdata:
